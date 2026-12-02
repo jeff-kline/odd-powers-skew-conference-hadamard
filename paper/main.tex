@@ -7,36 +7,92 @@
 \pdfgentounicode=1
 \newtheorem{theorem}{Theorem}
 \newtheorem{corollary}[theorem]{Corollary}
-\title{Odd powers of skew-symmetric quaternary conference matrices}
+\title{Nine skew Hadamard orders from quaternary conference seeds}
 \author{Jeffery Kline}
 \date{Version 0.1.0 draft, December 2, 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
-An earlier paper~\cite[Sec.~2]{nov} extended Turyn's power construction to arbitrary quaternary conference matrices. For a skew-symmetric seed of order $m+1$ and every positive odd integer $e$, the resulting matrix of order $m^e+1$ is skew-symmetric and contains the original seed as a principal submatrix. Each level gives a real skew Hadamard matrix of order $(m^e+1)(q+1)$ for every prime power $q\equiv3\pmod4$. At $e=1$, explicit seeds give real skew Hadamard matrices at nine orders below 10,000 for which Cati and Pasechnik's Table 5 records twice the order.
+For nine odd integers $v$, Cati and Pasechnik's Table~5 lists $16v$ as the smallest recorded skew Hadamard order with odd part $v$. We construct real skew Hadamard matrices of order $8v$ in all nine cases, beginning at 1416. The nine constructions use seven quaternary conference seeds obtained from published cyclic difference data and the real skew substitution of Kline (2026)~\cite{kline}. An earlier power formula of Kline (2026, \S2)~\cite{nov} also extends each prescribed skew seed to a nested family. With the substitution fixed, each larger real skew Hadamard matrix contains the original matrix as a principal submatrix.
 \end{abstract}
 
 \section{Introduction}
-Let $U$ be a quaternary conference matrix of order $m+1$. It has zero diagonal,
-off-diagonal entries in $\{1,-1,i,-i\}$, and $UU^*=mI$, where the
-star denotes conjugate transpose. Here the additional condition
-$U^T=-U$ concerns ordinary transpose. The power lemma in Section~2 of
-the November 24 paper~\cite{nov} already applies to arbitrary quaternary
-cores at every exponent. We specialize its formula to a skew seed and
-identify the copy of the input that it preserves. We start with the entries of $U$
-prescribed. Our choice of skew border and diagonal unit factors gives a matrix with the
-same conditions. We identify the indices on which its entries agree
-with $U$. The order grows when $m>1$ and the exponent exceeds one.
+Table~\ref{tab:orders} gives nine odd parts $v$ for which Cati and
+Pasechnik list exponent four in Table~5~\cite{cp}. For each one we
+construct a sign matrix $H$ of order $N=8v$ satisfying
+$HH^T=NI$ and $H+H^T=2I$. At the smallest order, a cyclic difference
+family of width 59 gives a conference seed of order 118. Substituting
+blocks of order 12 gives $1416=8\cdot177$. The other eight rows use the
+same substitution~\cite{kline}. All nine use the seeds directly.
 
-The earlier real skew construction transfers these principal inclusions
-to Hadamard matrices when the inner blocks are fixed. The numerical
-application uses explicit conference seeds at the first level. For nine
-orders this reduces the exponent printed in Cati and Pasechnik's Table~5
-from four to three. Wallis's published order 3304 provides a separate
-comparison. The existence of the constructed matrices and the historical
-priority of the individual orders are distinct questions.
+A quaternary conference seed $U$ of order $m+1$ has zero diagonal,
+off-diagonal entries in $\{1,-1,i,-i\}$ and $UU^*=mI$, where $*$
+denotes conjugate transpose. Our seeds also satisfy $U^T=-U$.
+Section~\ref{sec:orders} gives the seed recipe and its published inputs.
+Section~\ref{sec:extension} asks whether one can increase the order
+of a prescribed seed while preserving each of its entries. At odd powers the November formula~\cite[Sec.~2]{nov}
+does so. Fixing the real substitution preserves the corresponding
+principal submatrix of $H$, including its row and column order.
 
-\section{The extension}
+\section{Orders from explicit seeds}\label{sec:orders}
+Let $A,B,C,D$ be sign circulants of odd order $t$ from four words
+whose periodic autocorrelations sum to zero at every nonzero lag.
+The first two words have value $1$ at zero and opposite signs at
+opposite nonzero positions. Write $P=A-I$, $Q=B-I$, and let $R$
+act by index negation. With circulants indexed by column minus row,
+define a matrix of order $2t$ by
+\[
+ \frac{1}{1+i}\begin{pmatrix}
+ P+iQ^T & CR-iD\\ -(CR-iD)^T & P+iQ
+ \end{pmatrix}.
+\]
+Here is why the recipe works for any four words satisfying the stated
+conditions. Write $L=P-iQ$, $M=P+iQ$ and $F=CR-iD$. Both $P$ and
+$Q$ are skew circulants. Circulants commute, and $RER=E^T$ for
+every circulant $E$. Thus $CR$ is symmetric, $LCR=-CRL$, and
+$(CR)D^T=D(CR)$. Before division by $1+i$, the upper off-diagonal
+Gram block is $-L\overline F+FM^*=-L(CR+iD)-(CR-iD)L=0$.
+Each diagonal Gram block is $PP^T+QQ^T+CC^T+DD^T=(4t-2)I$ by the
+autocorrelation condition and $A=I+P$, $B=I+Q$.
+Division gives Gram $(2t-1)I$. The displayed matrix is skew under
+ordinary transpose. Its off-diagonal numerators have both real and
+imaginary parts in $\{1,-1\}$, so division gives fourth roots of unity.
+
+For the ten widths $37,41,43,59,61,103,131,157,181,217$,
+the accompanying data specify the four words. The verifier checks the
+autocorrelations, the alphabet, skew symmetry, and the entire Hermitian
+Gram of each seed. Table~\ref{tab:orders} uses seven
+of the seeds. The first three widths use published cyclic quadruples
+\cite[Sections 7.4--7.6]{gs}. At widths $59,103,131$ we use two Paley
+rows and a tabulated cyclic $D$-optimal pair~\cite{d59,d103}. Fletcher,
+Koukouvinos and Seberry used this completion at width 59~\cite{fks}.
+At $61,157,181$ the first
+two sign rows come from a quartic character, and the other two from
+published $D$-optimal data~\cite{d61,d157}. The order-217 quadruple is
+due to Djokovi\'c~\cite{d217} and is also recorded in SageMath~\cite{sage}.
+
+\begin{table}[ht]\centering
+\caption{Orders $N=8v$ at exponent one of the tower. Table~5
+of Cati and Pasechnik lists exponent four for the nine rows above the rule.
+Wallis's order 3304 is shown separately.}\label{tab:orders}
+\begin{tabular}{rrrr}
+\toprule Seed order & Inner field $q$ & Odd part $v$ & Real skew order $N$\\
+\midrule
+118&11&177&1416\\118&19&295&2360\\206&19&515&4120\\
+74&67&629&5032\\82&67&697&5576\\206&27&721&5768\\
+86&67&731&5848\\314&19&785&6280\\362&19&905&7240\\
+\midrule 118&27&413&3304\\\bottomrule
+\end{tabular}
+\end{table}
+
+Every listed order is the seed order times $q+1$, by Theorem~1
+of~\cite{kline}. The three additional widths give comparison cases. Widths 61 and 131
+recover orders 2440, 5240 and 7336 from the earlier real skew
+release~\cite{kline}. Width $217=7\cdot31$ gives order 5208 at $q=11$
+and illustrates the recipe at a composite width. All four matrices
+are included in the exact checks.
+
+\section{Extending a prescribed matrix}\label{sec:extension}
 Write $\mu_4=\{1,i,-1,-i\}$. The matrix $J$ has all entries equal to
 one, and $\mathbf1$ is the column of ones. We use the same symbols in
 different dimensions when the size is clear.
@@ -123,7 +179,9 @@ fixed Paley block of order $q+1$ and each off-diagonal entry selects
 one of four signed blocks. These assignments preserve every principal
 copy at fixed $q$.
 
-For the factor two, write $U=X+iY$. Its identities give
+The factor-two substitution also follows from the arbitrary-block theorem
+of~\cite[Thm.~1]{kline}. We verify its order-two blocks directly for
+completeness. Write $U=X+iY$. Its identities give
 $X^T=-X$, $Y^T=-Y$, $XY=YX$, and $-X^2-Y^2=mI$. Set
 \[
  A=\begin{pmatrix}1&1\\-1&1\end{pmatrix},\quad
@@ -137,46 +195,6 @@ Multiplying out gives $HH^T=2(m+1)I$. The same block assignment
 preserves principal submatrices.
 \end{proof}
 
-\section{Orders from explicit seeds}
-Let $A,B,C,D$ be sign circulants of odd order $t$ from four words
-whose periodic autocorrelations sum to zero at every nonzero lag.
-The first two words have value $1$ at zero and opposite signs at
-opposite nonzero positions. Write $P=A-I$, $Q=B-I$, and let $R$
-act by index negation. With circulants indexed by column minus row,
-the supplied seed of order $2t$ is
-\[
- \frac{1}{1+i}\begin{pmatrix}
- P+iQ^T & CR-iD\\ -(CR-iD)^T & P+iQ
- \end{pmatrix}.
-\]
-For the ten widths $37,41,43,59,61,103,131,157,181,217$,
-the accompanying data specify the four words. The verifier checks the
-autocorrelations, the alphabet, skew symmetry, and the entire Hermitian
-Gram of each seed. The use of these ten matrices in the theorem thus
-depends only on finite integer checks. Table~\ref{tab:orders} uses seven
-of the seeds. The first three widths use published cyclic quadruples
-\cite[Sections 7.4--7.6]{gs}. At widths $59,103,131$ we use two Paley
-rows and a tabulated cyclic $D$-optimal pair~\cite{d59,d103}. Fletcher,
-Koukouvinos and Seberry used this completion at width 59~\cite{fks}.
-At $61,157,181$ the first
-two sign rows come from a quartic character, and the other two from
-published $D$-optimal data~\cite{d61,d157}. The order-217 quadruple is
-due to Djokovi\'c~\cite{d217} and is also recorded in SageMath~\cite{sage}.
-
-\begin{table}[ht]\centering
-\caption{Orders $N=8v$ at exponent one of the tower. Table~5
-of Cati and Pasechnik lists exponent four for each $v$.
-Wallis's order 3304 is shown separately.}\label{tab:orders}
-\begin{tabular}{rrrr}
-\toprule Seed order & Inner field $q$ & Odd part $v$ & Real skew order $N$\\
-\midrule
-118&11&177&1416\\118&19&295&2360\\206&19&515&4120\\
-74&67&629&5032\\82&67&697&5576\\206&27&721&5768\\
-86&67&731&5848\\314&19&785&6280\\362&19&905&7240\\
-\midrule 118&27&413&3304\\\bottomrule
-\end{tabular}
-\end{table}
-
 For example the seed of order 118 gives a matrix of order 1416 at
 $q=11$. Cubing its core gives order $(117^3+1)12=19{,}219{,}368$
 with the order-1416 matrix inside. This latter order follows from the
@@ -184,12 +202,6 @@ proof. A smaller computational example starts from the published seed
 of order ten~\cite{kline}. Its cubed core gives a seed of order 730, and the order-two
 blocks give a real skew matrix of order 1460. The verifier checks the
 principal copy, the powered seed and the full real Gram in this example.
-
-At fixed seed and exponent, put $a=m^e+1$. Restricting $q$ to
-primes congruent to three modulo four already gives asymptotically
-$X/(2a\log X)$ distinct constructed orders at most $X$ as $X\to\infty$,
-by the prime number theorem in arithmetic progressions. This counts
-the orders in one such family, including orders obtainable elsewhere.
 
 \section{Earlier work and priority}
 Turyn~\cite{turyn} gave the cyclic tensor formula and its
@@ -209,14 +221,24 @@ with Makhlouf, with symmetric output for complex skew-symmetric input. Their jou
 \cite{et} was not openly accessible during this review. Priority for
 an explicit statement of these two consequences remains open.
 
-The nine entries in Table~\ref{tab:orders} compare with a specific
-printed table~\cite{cp}. At 1416, Pender's Proposition 6.3(iii)
-appears to give a skew design of order 708 at $q=353$, which would
-suffice by doubling. At $353\equiv1\pmod8$ his supporting
-Theorem 6.1(ii) gives a complex design. We could not verify the
-passage to a real skew matrix from that argument~\cite{pender}.
-Wallis explicitly constructed 3304 in 1970~\cite[p.~304]{wallis}.
-The nine entries carry no claim of historical firstness.
+The nine comparisons are with the printed Table~5~\cite{cp}.
+Two orders merit particular care. At $q=353$, Pender's
+Proposition~6.3(iii) appears to supply order 708, which would give 1416
+by skew doubling. In this residue class Theorem~6.1(ii) puts a factor
+$i$ on the off-diagonal blocks. For the displayed two-by-two inputs the
+result has an imaginary phase cross-ratio: a rectangle using block
+positions $(a,a),(a,b),(c,a),(c,b)$ with distinct $a,b,c$ has one
+real entry and three imaginary entries. Row and column phases preserve
+this ratio. Thus this specialization does not supply a real skew
+matrix at 708~\cite[pp.~70--72]{pender}.
+
+Seberry's Theorem~7~\cite{seberry78} gives a second possible route to
+1416 and a route to 5768. The required real orthogonal designs are
+$\mathrm{OD}(472;1,118,353)$ and $\mathrm{OD}(824;1,103,720)$,
+respectively. We found no construction of either input.
+Wallis explicitly constructed 3304 in 1970~\cite[p.~304]{wallis};
+we include it as a check. Historical priority for the nine individual
+orders remains open.
 
 \section*{Role of AI}
 AI assisted the derivations, the computer verification, the literature
@@ -245,6 +267,7 @@ dispositions.
 \bibitem{cp} M. Cati and D. V. Pasechnik, \href{https://doi.org/10.48550/arXiv.2411.18897}{A database of constructions of Hadamard matrices}, arXiv:2411.18897v2 [math.CO] (2025), \href{https://arxiv.org/pdf/2411.18897v2#page=19}{Table 5}.
 \printdoi{10.48550/arXiv.2411.18897}
 \bibitem{pender} T. Pender, \href{https://www.ulethbridge.ca/sites/default/files/2020/12/pender_thesis.pdf}{Balanced Group Matrices: Theory and Applications}, B.Sc. thesis, University of Lethbridge (2020), Section~6.1.
+\bibitem{seberry78} J. Seberry, \href{https://documents.uow.edu.au/~jennie/WEBPDF/066_1978.pdf}{On skew Hadamard matrices}, Ars Combinatoria 6 (1978), 255--275, Theorem~7.
 \bibitem{wallis} J. Wallis, \href{https://doi.org/10.1017/S1446788700006674}{\((v,k,\lambda)\) configurations and Hadamard matrices}, Journal of the Australian Mathematical Society 11, no.~3 (1970), 297--309.
 \printdoi{10.1017/S1446788700006674}
 \bibitem{gs} D. \v Z. Djokovi\'c and I. S. Kotsireas, \href{https://doi.org/10.1007/s11786-018-0381-1}{Goethals--Seidel difference families with symmetric or skew base blocks}, Mathematics in Computer Science 12, no.~4 (2018), 373--388, Sections~7.4--7.6.

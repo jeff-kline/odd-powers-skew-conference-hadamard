@@ -11,4 +11,6 @@ On December 2, 2026 three fresh-context AI reviewers examined the assembled manu
 | Finite verification | A fresh scratch copy reproduced the original assembled PDF and all fifteen Gram checks, and the reviewer confirmed the nine numerical products against the original Table 5. | A fresh replay of the final candidate is a separate mechanical check. The transcript identifies the orders and the tests performed. The manifest pins the actual data and program. |
 | Principal-copy checker | Error. If an input and output path coincided, rereading the input after writing could mask a faulty copy at exponent one. All packaged runs used distinct paths. | The checker compares the extracted phases with the seed captured before writing. |
 
+The author approved a revised opening that leads with the nine Table 5 comparisons. A subsequent review checked the general four-word block identity and identified the order-two substitution as a specialization of the preceding paper's Theorem 1. The follow-up priority checks distinguished the complex order-708 construction from a real skew matrix, identified the exact two inputs needed for Seberry's route, and ruled out one standard doubling supply. [Priority calculations and sources](PRIOR-ART.md)
+
 The theorem depends on its proof for unbounded exponents. There has been no independent human peer review.
