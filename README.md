@@ -2,7 +2,9 @@
 
 Jeffery Kline
 
-**Status: version 0.1.0 in preparation.** [Paper](paper/main.pdf) · [TeX source](paper/main.tex) · [Earlier real skew construction](https://doi.org/10.5281/zenodo.24750060)
+**Status: version 0.1.0 published December 2, 2026 (UTC).** [GitHub release](https://github.com/jeff-kline/odd-powers-skew-conference-hadamard/releases/tag/v0.1.0) · [Version DOI](https://doi.org/10.5281/zenodo.24759475) · [All versions](https://doi.org/10.5281/zenodo.24759474)
+
+[Paper](paper/main.pdf) · [TeX source](paper/main.tex) · [Earlier real skew construction](https://doi.org/10.5281/zenodo.24750060)
 
 Let $U$ be a skew-symmetric quaternary conference matrix of order $m+1$. For every positive odd integer $e$, we use [an earlier quaternary power formula](https://doi.org/10.5281/zenodo.24517277) to construct a matrix of the same type and order $m^e+1$ containing $U$ as a principal submatrix. The real skew substitution of [Theorem 1](https://doi.org/10.5281/zenodo.24750060) then gives Hadamard matrices of skew type at orders $2(m^e+1)$ and $(m^e+1)(q+1)$ for every prime power $q\equiv3\pmod4$. Iterating with the same substitution gives a nested family of real skew Hadamard matrices. At $e=1$, seven explicit seeds give orders $8v$ for nine odd integers $v$, beginning at $1416=8\cdot177$. [Cati and Pasechnik’s Table 5](https://arxiv.org/pdf/2411.18897v2#page=19) lists $16v$ in each case.
 
