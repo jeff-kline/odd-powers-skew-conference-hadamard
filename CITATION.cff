@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "Please cite the paper and identify the version used."
-title: "Nine skew Hadamard orders from quaternary conference seeds"
+title: "Odd powers of skew-symmetric quaternary conference matrices"
 type: software
 version: "0.1.0"
 repository-code: "https://github.com/jeff-kline/odd-powers-skew-conference-hadamard"

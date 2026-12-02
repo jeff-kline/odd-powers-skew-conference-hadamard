@@ -1,10 +1,10 @@
-# Nine skew Hadamard orders from quaternary conference seeds
+# Odd powers of skew-symmetric quaternary conference matrices
 
 Jeffery Kline
 
 **Status: version 0.1.0 in preparation.** [Paper](paper/main.pdf) · [TeX source](paper/main.tex) · [Earlier real skew construction](https://doi.org/10.5281/zenodo.24750060)
 
-For nine odd integers $v$, Cati and Pasechnik’s Table 5 lists $16v$ as the smallest recorded skew Hadamard order with odd part $v$. We construct real skew Hadamard matrices of order $8v$ in all nine cases, beginning at 1416. The nine constructions use seven quaternary conference seeds obtained from published cyclic difference data and the real skew substitution of [Kline (2026)](https://doi.org/10.5281/zenodo.24750060). An earlier power formula of [Kline (2026, §2)](https://doi.org/10.5281/zenodo.24517277) also extends each prescribed skew seed to a nested family. With the substitution fixed, each larger real skew Hadamard matrix contains the original matrix as a principal submatrix.
+Let $U$ be a skew-symmetric quaternary conference matrix of order $m+1$. For every positive odd integer $e$, we use [Kline’s quaternary power formula](https://doi.org/10.5281/zenodo.24517277) to construct a matrix of the same type and order $m^e+1$ containing $U$ as a principal submatrix. [Kline’s real skew substitution](https://doi.org/10.5281/zenodo.24750060) then gives Hadamard matrices of skew type at orders $2(m^e+1)$ and $(m^e+1)(q+1)$ for every prime power $q\equiv3\pmod4$. Iterating with the same substitution gives a nested family of real skew Hadamard matrices. At $e=1$, seven explicit seeds give orders $8v$ for nine odd integers $v$, beginning at $1416=8\cdot177$. [Cati and Pasechnik’s Table 5](https://arxiv.org/pdf/2411.18897v2#page=19) lists $16v$ in each case.
 
 ## Orders from seven seeds
 
@@ -38,4 +38,4 @@ Run `make paper` with pdfLaTeX. Run `make verify` with Ruby 2.5 or later, a C++2
 
 Jeffery Kline directed the work and used AI in deriving, checking and writing it. The paper and code are available under GPL-3.0-only. [License](LICENSE)
 
-For citation use Jeffery Kline, *Nine skew Hadamard orders from quaternary conference seeds*, v0.1.0. [Citation metadata](CITATION.cff) · [Verification](VERIFICATION.md) · [Release record](ADMISSION.md) · [Correction policy](CORRECTIONS.md)
+For citation use Jeffery Kline, *Odd powers of skew-symmetric quaternary conference matrices*, v0.1.0. [Citation metadata](CITATION.cff) · [Verification](VERIFICATION.md) · [Release record](ADMISSION.md) · [Correction policy](CORRECTIONS.md)

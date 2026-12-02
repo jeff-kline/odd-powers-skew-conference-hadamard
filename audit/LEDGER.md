@@ -13,4 +13,6 @@ On December 2, 2026 three fresh-context AI reviewers examined the assembled manu
 
 The author approved a revised opening that leads with the nine Table 5 comparisons. A subsequent review checked the general four-word block identity and identified the order-two substitution as a specialization of the preceding paper's Theorem 1. The follow-up priority checks distinguished the complex order-708 construction from a real skew matrix, identified the exact two inputs needed for Seberry's route, and ruled out one standard doubling supply. [Priority calculations and sources](PRIOR-ART.md)
 
+The author subsequently restored the original title and approved the shared opening that states both real order formulas, principal inclusion, and the nine base-level comparisons.
+
 The theorem depends on its proof for unbounded exponents. There has been no independent human peer review.
