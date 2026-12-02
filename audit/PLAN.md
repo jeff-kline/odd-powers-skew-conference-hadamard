@@ -1,5 +1,7 @@
 # Release plan for version 0.1.0
 
+Completed December 2, 2026. The table below records the pre-freeze plan. Final gate results and archive evidence are in the [release record](../ADMISSION.md).
+
 The root editor integrates the manuscript, verification and review findings. The release uses the earlier real skew note as its presentation model. The proposed archive route is the GitHub–Zenodo integration used for that note. The author controls the archive portal.
 
 | Gate | Draft state | Work before freeze |

@@ -3,6 +3,12 @@ message: "Please cite the paper and identify the version used."
 title: "Odd powers of skew-symmetric quaternary conference matrices"
 type: software
 version: "0.1.0"
+date-released: 2026-12-02
+doi: "10.5281/zenodo.24759475"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.24759474"
+    description: "All versions of this work"
 repository-code: "https://github.com/jeff-kline/odd-powers-skew-conference-hadamard"
 authors:
   - family-names: Kline
