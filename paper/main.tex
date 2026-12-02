@@ -13,7 +13,7 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-Let $U$ be a skew-symmetric quaternary conference matrix of order $m+1$. For every positive odd integer $e$, we use Kline's quaternary power formula~\cite[Sec.~2]{nov} to construct a matrix of the same type and order $m^e+1$ containing $U$ as a principal submatrix. Kline's real skew substitution~\cite[Thm.~1]{kline} then gives Hadamard matrices of skew type at orders $2(m^e+1)$ and $(m^e+1)(q+1)$ for every prime power $q\equiv3\pmod4$. Iterating with the same substitution gives a nested family of real skew Hadamard matrices. At $e=1$, seven explicit seeds give orders $8v$ for nine odd integers $v$, beginning at $1416=8\cdot177$. Cati and Pasechnik's Table~5~\cite{cp} lists $16v$ in each case.
+Let $U$ be a skew-symmetric quaternary conference matrix of order $m+1$. For every positive odd integer $e$, we use an earlier quaternary power formula~\cite[Sec.~2]{nov} to construct a matrix of the same type and order $m^e+1$ containing $U$ as a principal submatrix. The real skew substitution of~\cite[Thm.~1]{kline} then gives Hadamard matrices of skew type at orders $2(m^e+1)$ and $(m^e+1)(q+1)$ for every prime power $q\equiv3\pmod4$. Iterating with the same substitution gives a nested family of real skew Hadamard matrices. At $e=1$, seven explicit seeds give orders $8v$ for nine odd integers $v$, beginning at $1416=8\cdot177$. Cati and Pasechnik's Table~5~\cite{cp} lists $16v$ in each case.
 \end{abstract}
 
 \section{Introduction}
@@ -200,7 +200,10 @@ $q=11$. Cubing its core gives order $(117^3+1)12=19{,}219{,}368$
 with the order-1416 matrix inside. This latter order follows from the
 proof. A smaller computational example starts from the published seed
 of order ten~\cite{kline}. Its cubed core gives a seed of order 730, and the order-two
-blocks give a real skew matrix of order 1460. The verifier checks the
+blocks give a real skew matrix of order 1460. Comparing the embedded seed with the input detects an implementation
+that leaves the seed in normalized form, an error the Gram identity alone
+cannot detect when normalization changes the input phases.
+The verifier checks the
 principal copy, the powered seed and the full real Gram in this example.
 
 \section{Earlier work and priority}
