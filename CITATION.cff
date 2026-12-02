@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "Please cite the paper and identify the version used."
+title: "Odd powers of skew-symmetric quaternary conference matrices"
+type: software
+version: "0.1.0"
+repository-code: "https://github.com/jeff-kline/odd-powers-skew-conference-hadamard"
+authors:
+  - family-names: Kline
+    given-names: Jeffery
+license: GPL-3.0-only
+keywords:
+  - conference matrices
+  - skew Hadamard matrices
+  - principal submatrices

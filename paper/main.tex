@@ -1,0 +1,250 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\input{glyphtounicode}
+\pdfgentounicode=1
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\title{Odd powers of skew-symmetric quaternary conference matrices}
+\author{Jeffery Kline}
+\date{Version 0.1.0 draft, December 2, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+An earlier paper extended Turyn's power construction to arbitrary quaternary conference matrices. For a skew-symmetric seed of order $m+1$ and every positive odd integer $e$, the resulting matrix of order $m^e+1$ is skew-symmetric and contains the original seed as a principal submatrix. Each level gives a real skew Hadamard matrix of order $(m^e+1)(q+1)$ for every prime power $q\equiv3\pmod4$. At $e=1$, explicit seeds give real skew Hadamard matrices at nine orders below 10,000 for which Cati and Pasechnik's Table 5 records twice the order.
+\end{abstract}
+
+\section{Introduction}
+Let $U$ be a quaternary conference matrix of order $m+1$. It has zero diagonal,
+off-diagonal entries in $\{1,-1,i,-i\}$, and $UU^*=mI$, where the
+star denotes conjugate transpose. Here the additional condition
+$U^T=-U$ concerns ordinary transpose. The power lemma in Section~2 of
+the November 24 paper~\cite{nov} already applies to arbitrary quaternary
+cores at every exponent. We specialize its formula to a skew seed and
+identify the copy of the input that it preserves. We start with the entries of $U$
+prescribed. Our choice of skew border and diagonal unit factors gives a matrix with the
+same conditions and identify the indices on which its entries agree
+with $U$. The order grows when $m>1$ and the exponent exceeds one.
+
+The earlier real skew construction transfers these principal inclusions
+to Hadamard matrices when the inner blocks are fixed. The numerical
+application uses explicit conference seeds at the first level. For nine
+orders this reduces the exponent printed in Cati and Pasechnik's Table~5
+from four to three. Wallis's published order 3304 provides a separate
+comparison. The existence of the constructed matrices and the historical
+priority of the individual orders are distinct questions.
+
+\section{The extension}
+Write $\mu_4=\{1,i,-1,-i\}$. The matrix $J$ has all entries equal to
+one, and $\mathbf1$ is the column of ones. We use the same symbols in
+different dimensions when the size is clear.
+\begin{theorem}\label{th:tower}
+Let $U$ be a skew-symmetric quaternary conference matrix of order $m+1$
+with $m\ge1$. For every positive odd integer $e$ there is a skew-symmetric
+quaternary conference matrix of order $m^e+1$ with a principal submatrix
+equal to $U$.
+\end{theorem}
+\begin{proof}
+For $e=1$ take $U$ itself. Choose one index as the border and multiply
+$U$ on both sides by the same diagonal matrix with entries in $\mu_4$ so
+that the border row has all off-diagonal entries one. This congruence
+preserves skew symmetry and the Gram identity. In this normalization,
+\[
+ U_0=\begin{pmatrix}0&\mathbf1^T\\-\mathbf1&W\end{pmatrix},\qquad
+ W^T=-W,\quad W\mathbf1=W^*\mathbf1=0,\quad WW^*=mI-J .
+\]
+These follow by multiplying out $U_0U_0^*=mI$ and transposing the
+row-sum identity.
+
+For odd $e\ge3$, orient a cycle on the $e$ coordinate positions.
+For each matching of this cycle place an $I$ at the tail of each
+matched edge, a $J$ at its head, and a $W$ at every uncovered
+vertex. Let $B$ be the sum, over all matchings, of the resulting
+ordered tensor products. This is Turyn's cyclic sum~\cite{turyn}, used
+with this quaternary Gram identity in~\cite[Section~2]{nov}. We include a
+proof using the spaces of constant and mean-zero vectors.
+For example, at $e=3$ it is
+\[
+ W^{\otimes3}+I\otimes J\otimes W+W\otimes I\otimes J
+             +J\otimes W\otimes I.
+\]
+Each term contains an odd number of $W$ factors. Consequently $B^T=-B$
+and $B\mathbf1=0$.
+
+Consider a matrix entry indexed by two $e$-tuples. A tail needs
+equal coordinates, an uncovered vertex needs unequal coordinates,
+and a head permits either. If some coordinates differ, begin just
+after an unequal position. In each run of equal positions, the first
+must be a tail because the preceding unequal position cannot be a tail.
+Its successor is forced to be a head. Pair the rest of the run in this
+way, using the next unequal position as the final head when the run
+has odd length. All remaining unequal positions are uncovered.
+This gives exactly one contributing term, including when all positions
+are unequal. Its entry is in $\mu_4$. On the diagonal a perfect
+matching would be necessary, and the cycle has odd length.
+
+For the Gram matrix split each coordinate space as $E\oplus F$,
+where $E$ is the constant line and $F=E^\perp$. All factors and their
+adjoints preserve this decomposition. On $E$, $J$ acts as $m$ and
+$W$ vanishes. On $F$, $J$ vanishes and $WW^*=mI$.
+In a tensor sector with at least one $F$, a $J$ thus requires $E$,
+a $W$ requires $F$, and an $I$ permits either. Read the cycle backwards:
+the old heads are now tails. The same run argument with $E$ as equality
+and $F$ as inequality selects exactly one term. If it has $h$ edges,
+its Gram on that sector is $m^{2h}m^{e-2h}I=m^eI$. All terms vanish on
+the all-constant sector. Hence $BB^*=m^eI-J$, including the degenerate
+case $m=1$. Border $B$ in the same way as $W$ to obtain the required
+conference identity.
+
+Fix the first $e-1$ coordinates at one common index and vary the last.
+For two distinct last coordinates the only surviving word is
+$(I,J)^{(e-1)/2},W$. Its entry is the corresponding entry of $W$.
+The border agrees as well. Apply the inverse normalizing diagonal
+congruence on these $m+1$ indices, extending it by ones elsewhere.
+The indicated submatrix is now the given $U$ entry for entry.
+\end{proof}
+
+\begin{corollary}
+Given a skew-symmetric quaternary conference matrix $U$ of order $m+1$
+with $m>1$ and odd integers $e_1,e_2,\ldots\ge3$, one can choose a
+nested sequence starting with $U$, of orders $m+1$, $m^{e_1}+1$,
+$m^{e_1e_2}+1$, and so on. For each fixed prime power $q\equiv3\pmod4$
+there is a nested sequence of real skew Hadamard matrices at these
+orders multiplied by $q+1$. A second nested real skew sequence has
+orders $2(m+1),2(m^{e_1}+1),2(m^{e_1e_2}+1),\ldots$.
+\end{corollary}
+\begin{proof}
+Apply Theorem~\ref{th:tower} to the preceding matrix at each step.
+In the Paley specialization of Pender's quartic array, extended to
+arbitrary skew-symmetric quaternary conference seeds in~\cite{kline}, the diagonal receives a
+fixed Paley block of order $q+1$ and each off-diagonal entry selects
+one of four signed blocks. These assignments preserve every principal
+copy at fixed $q$.
+
+For the factor two, write $U=X+iY$. Its identities give
+$X^T=-X$, $Y^T=-Y$, $XY=YX$, and $-X^2-Y^2=mI$. Set
+\[
+ A=\begin{pmatrix}1&1\\-1&1\end{pmatrix},\quad
+ S=\begin{pmatrix}1&1\\1&-1\end{pmatrix},\quad
+ T=\begin{pmatrix}-1&1\\1&1\end{pmatrix}.
+\]
+The desired matrix is $H=I\otimes A+X\otimes S+Y\otimes T$.
+The supports give signs everywhere, and $H+H^T=2I$. Each block has
+Gram $2I$, while $AS^T=SA^T$, $AT^T=TA^T$ and $ST+TS=0$.
+Multiplying out gives $HH^T=2(m+1)I$. The same block assignment
+preserves principal submatrices.
+\end{proof}
+
+\section{Orders from explicit seeds}
+Let $A,B,C,D$ be sign circulants of odd order $t$ from four words
+whose periodic autocorrelations sum to zero at every nonzero lag.
+The first two words have value $1$ at zero and opposite signs at
+opposite nonzero positions. Write $P=A-I$, $Q=B-I$, and let $R$
+act by index negation. With circulants indexed by column minus row,
+the supplied seed of order $2t$ is
+\[
+ \frac{1}{1+i}\begin{pmatrix}
+ P+iQ^T & CR-iD\\ -(CR-iD)^T & P+iQ
+ \end{pmatrix}.
+\]
+For the ten widths $37,41,43,59,61,103,131,157,181,217$,
+the accompanying data specify the four words. The verifier checks the
+autocorrelations, the alphabet, skew symmetry, and the entire Hermitian
+Gram of each seed. The use of these ten matrices in the theorem thus
+depends only on finite integer checks. Table~\ref{tab:orders} uses seven
+of the seeds. The first three widths use published cyclic quadruples
+\cite[Sections 7.4--7.6]{gs}. At widths $59,103,131$ we use two Paley
+rows and a tabulated cyclic $D$-optimal pair~\cite{d59,d103}. Fletcher,
+Koukouvinos and Seberry used this completion at width 59~\cite{fks}.
+At $61,157,181$ the first
+two sign rows come from a quartic character, and the other two from
+published $D$-optimal data~\cite{d61,d157}. The order-217 quadruple is
+due to Djokovi\'c~\cite{d217} and is also recorded in SageMath~\cite{sage}.
+
+\begin{table}[ht]\centering
+\caption{Orders $N=8v$ at exponent one of the tower. Table~5
+of Cati and Pasechnik lists exponent four for each $v$.
+Wallis's order 3304 is shown separately.}\label{tab:orders}
+\begin{tabular}{rrrr}
+\toprule Seed order & Inner field $q$ & Odd part $v$ & Real skew order $N$\\
+\midrule
+118&11&177&1416\\118&19&295&2360\\206&19&515&4120\\
+74&67&629&5032\\82&67&697&5576\\206&27&721&5768\\
+86&67&731&5848\\314&19&785&6280\\362&19&905&7240\\
+\midrule 118&27&413&3304\\\bottomrule
+\end{tabular}
+\end{table}
+
+For example the seed of order 118 gives a matrix of order 1416 at
+$q=11$. Cubing its core gives order $(117^3+1)12=19{,}219{,}368$
+with the order-1416 matrix inside. This latter order follows from the
+proof. A smaller computational example starts from the published seed
+of order ten~\cite{kline}. Its cubed core gives a seed of order 730, and the order-two
+blocks give a real skew matrix of order 1460. The verifier checks the
+principal copy, the powered seed and the full real Gram in this example.
+
+At fixed seed and exponent, put $a=m^e+1$. Restricting $q$ to
+primes congruent to three modulo four already gives asymptotically
+$X/(2a\log X)$ distinct constructed orders at most $X$ as $X\to\infty$,
+by the prime number theorem in arithmetic progressions. This counts
+the orders in one such family, including orders obtainable elsewhere.
+
+\section{Earlier work and priority}
+Turyn~\cite{turyn} gave the cyclic tensor formula and its
+real power theorem. Ozeki~\cite[p.~273]{ozeki} squared complex
+character cores, iterated the square and asked about arbitrary powers.
+For character seeds the field construction itself gives extended
+orders. The earlier quartic-character note~\cite{kline} chooses
+compatible characters so that the base matrix embeds. Glazyrin
+\cite[Prop.~2 and Thm.~5]{glazyrin} used Turyn's cyclic sum for
+complex Hermitian conference cores. The subsequent November 24 note
+already gives the entire non-Hermitian quaternary Gram calculation
+for this sum~\cite[Section~2]{nov}. Its formula implies both extra
+properties used here: the odd number of skew factors determines the
+transpose, and the fixed-coordinate slice recovers the seed. Et-Taoui's
+seminar~\cite{slides} presents a square construction from his joint work
+with Makhlouf, with symmetric output for complex skew-symmetric input. Their journal article
+\cite{et} was not openly accessible during this review. Priority for
+an explicit statement of these two consequences remains open.
+
+The nine entries in Table~\ref{tab:orders} compare with a specific
+printed table~\cite{cp}. At 1416, Pender's Proposition 6.3(iii)
+appears to give a skew design of order 708 at $q=353$, which would
+suffice by doubling. At $353\equiv1\pmod8$ his supporting
+Theorem 6.1(ii) gives a complex design. We could not verify the
+passage to a real skew matrix from that argument~\cite{pender}.
+Wallis explicitly constructed 3304 in 1970~\cite[p.~304]{wallis}.
+The nine entries carry no claim of historical firstness.
+
+\section*{Role of AI}
+AI assisted the derivations, the computer verification, the literature
+search and the exposition under the author's direction. Process-separated
+AI reviews checked the proofs and certificates; they are not independent
+expert peer review, and no independent human expert has examined the
+proofs. The release repository records the sources, the reviews and their
+dispositions.
+
+\small
+\begin{thebibliography}{99}
+\setlength{\itemsep}{1pt}
+\bibitem{turyn} R. J. Turyn, \href{https://doi.org/10.4153/CJM-1971-056-0}{On C-matrices of arbitrary powers}, Canadian Journal of Mathematics 23 (1971), 531--535.
+\bibitem{ozeki} M. Ozeki, \href{https://sphere.w3.kanazawa-u.ac.jp/ozeki81.pdf}{Generalized Hadamard matrices and related matrices and their applications to the construction of the positive definite integral Hermitian forms}, Journal of Combinatorial Theory A 30 (1981), 270--275.
+\bibitem{glazyrin} A. Glazyrin, \href{https://arxiv.org/abs/2608.16116}{New constructions of optimal arrangements of $2d$ lines in $\mathbb C^d$} (2026), Section 4.
+\bibitem{slides} B. Et-Taoui, \href{https://www.math.colostate.edu/~king/codex/slides/EtTaoui_2021_09_28.pdf}{A survey on complex conference matrices}, CodEx Seminar, September 2021.
+\bibitem{et} B. Et-Taoui and A. Makhlouf, \href{https://doi.org/10.1080/03081087.2021.1967848}{Complex skew-symmetric conference matrices}, Linear and Multilinear Algebra 70 (2022), 6648--6663.
+\bibitem{kline} J. Kline, \href{https://doi.org/10.5281/zenodo.24750060}{Real skew Hadamard matrices from quaternary conference matrices}, v0.2.0 (2026).
+\bibitem{nov} J. Kline, \href{https://doi.org/10.5281/zenodo.24517277}{New Hadamard orders above $10^4$}, v0.1.0 (November 24, 2026), Section~2, Turyn's power construction.
+\bibitem{cp} M. Cati and D. V. Pasechnik, \href{https://arxiv.org/abs/2411.18897v2}{A database of constructions of Hadamard matrices}, Table 5.
+\bibitem{pender} T. Pender, \href{https://www.ulethbridge.ca/sites/default/files/2020/12/pender_thesis.pdf}{Balanced Group Matrices: Theory and Applications}, University of Lethbridge (2020), Section 6.1.
+\bibitem{wallis} J. Wallis, \href{https://doi.org/10.1017/S1446788700006674}{\((v,k,\lambda)\) configurations and Hadamard matrices} (1970), 297--309.
+\bibitem{gs} D. \v Z. Djokovi\'c and I. S. Kotsireas, \href{https://arxiv.org/abs/1802.00556}{Goethals--Seidel difference families with symmetric or skew base blocks}, cyclic quadruples at 37, 41 and 43.
+\bibitem{d59} D. \v Z. Djokovi\'c and I. S. Kotsireas, \href{https://arxiv.org/abs/1408.6116}{D-optimal matrices of orders 118, 138, 150, 154 and 174}.
+\bibitem{d103} D. \v Z. Djokovi\'c and I. S. Kotsireas, \href{https://arxiv.org/abs/1103.3626}{New results on D-optimal matrices}.
+\bibitem{fks} R. J. Fletcher, C. Koukouvinos and J. Seberry, \href{https://doi.org/10.1016/j.disc.2004.05.009}{New skew-Hadamard matrices of order $4\cdot59$ and new $D$-optimal designs of order $2\cdot59$}, Discrete Mathematics 286 (2004), 251--253.
+\bibitem{d61} C. Koukouvinos, J. Seberry, A. L. Whiteman and M.-Y. Xia, \href{https://documents.uow.edu.au/~jennie/WEBPDF/1997_08.pdf}{Optimal designs, supplementary difference sets and multipliers} (1997), Sections 3.4 and 3.6.
+\bibitem{d157} M. Gysin and J. Seberry, \href{https://documents.uow.edu.au/~jennie/WEBPDF/1998_07.pdf}{An experimental search and new combinatorial designs via a generalisation of cyclotomy} (1998), Example 10.
+\bibitem{d217} D. \v Z. Djokovi\'c, Ten new orders for Hadamard matrices of skew type, Univ. Beograd. Publ. Elektrotehn. Fak. Ser. Mat. (1992), 47--59.
+\bibitem{sage} SageMath, \href{https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/designs/difference_family.html}{Difference families}, skew supplementary difference sets.
+\end{thebibliography}
+\end{document}
