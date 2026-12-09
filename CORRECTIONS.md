@@ -2,7 +2,7 @@
 
 Version 0.1.0 was released on 2026-12-02 (version DOI [10.5281/zenodo.24759475](https://doi.org/10.5281/zenodo.24759475)). Corrections can be reported through the repository issue tracker. A dated correction will identify the affected theorem, table entry, source or verification command. Substantive changes receive a new version. A superseded or withdrawn version retains its tag and archive, and the living repository identifies the reason and the replacement when available.
 
-## Version 0.1.1 (candidate, 2026-12-09)
+## Version 0.1.1 (released 2026-12-09, [doi:10.5281/zenodo.25020455](https://doi.org/10.5281/zenodo.25020455))
 
 Version 0.1.1 carries the correction below into the paper. The abstract and introduction credit Russo and Vincent for orders 1416 and 2360. Table 1 marks both rows with an asterisk, Section 4 gives the dated evidence, and a correction section at the end of the paper states what version 0.1.0 claimed. The README introduction, *What is new* and table match. The name Đoković is now spelled with Đ throughout. No theorem, proof, construction or matrix changed; `make verify` and `make verify-full` reproduce the recorded transcripts.
 

@@ -2,7 +2,7 @@
 
 Jeffery Kline
 
-**Status: version 0.1.1 candidate.** It corrects the credit for orders 1416 and 2360. Version 0.1.0 was admitted December 2, 2026 (UTC). [Version 0.1.0 release](https://github.com/jeff-kline/odd-powers-skew-conference-hadamard/releases/tag/v0.1.0) · [Version 0.1.0 DOI](https://doi.org/10.5281/zenodo.24759475) · [All versions](https://doi.org/10.5281/zenodo.24759474)
+**Status: version 0.1.1 admitted December 9, 2026 (UTC).** It corrects the credit for orders 1416 and 2360. [GitHub release](https://github.com/jeff-kline/odd-powers-skew-conference-hadamard/releases/tag/v0.1.1) · [Version DOI](https://doi.org/10.5281/zenodo.25020455) · [All versions](https://doi.org/10.5281/zenodo.24759474) · [Version 0.1.0](https://github.com/jeff-kline/odd-powers-skew-conference-hadamard/releases/tag/v0.1.0)
 
 Independent expert peer review remains outstanding. [Release record](ADMISSION.md) · [Paper](paper/main.pdf) · [TeX source](paper/main.tex) · [Earlier real skew construction](https://doi.org/10.5281/zenodo.24750060)
 

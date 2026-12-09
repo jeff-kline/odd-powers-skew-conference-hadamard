@@ -10,9 +10,19 @@ The order-10 control seed and the Paley block routine come from the v0.2.0 real 
 
 For an individual odd power, run `ruby evidence/odd-power.rb 3 evidence/seed-10.txt powered.txt`. The output is the full conference matrix, so storage grows quadratically in the powered order. The much larger order 19,219,368 in the paper follows from the theorem.
 
-## Version 0.1.1 candidate
+## Version 0.1.1
 
-Version 0.1.1 changes the paper's credit for orders 1416 and 2360 and no matrix. On 2026-12-09 `make verify` passed and `make verify-full` printed "All fifteen full real Gram checks MATCH" against [the recorded transcript](evidence/density-full.log). `make paper` builds the reading copy deterministically with SHA-256 `285e486f983de0ce295667edc16e9ce2b074c887a8eef2037e2961fa013b8965`.
+Version 0.1.1 changes the paper's credit for orders 1416 and 2360 and no matrix. On 2026-12-09 `make verify` passed and `make verify-full` printed "All fifteen full real Gram checks MATCH" against [the recorded transcript](evidence/density-full.log). `make paper` built the archived reading copy with SHA-256 `285e486f983de0ce295667edc16e9ce2b074c887a8eef2037e2961fa013b8965`. The default-branch reading copy, with the version DOI, has SHA-256 `c7514dc425f257036b13a28b87bec0bc82a8a169887eb3adb0c2e25f18a990db`.
+
+## Version 0.1.1 archive
+
+The annotated tag fixes commit `b5973ca02975601515eb1c562558195f5eefb2d1`. Two downloads of the GitHub tag ZIP and the Zenodo deposit were byte-identical. The archive contains all 22 manifest entries. [GitHub release](https://github.com/jeff-kline/odd-powers-skew-conference-hadamard/releases/tag/v0.1.1) · [Zenodo record](https://doi.org/10.5281/zenodo.25020455)
+
+| Archived file | Bytes | SHA-256 |
+|---|---:|---|
+| `jeff-kline/odd-powers-skew-conference-hadamard-v0.1.1.zip` | 270010 | `386051ee7fb12aff44760bd8b5bfd7034bcfd5ff1b4b0c10c935b5e5fb745762` |
+
+Zenodo reports MD5 `613a350c4fe934a48a33bbc26ee044a6`. The archived PDF has SHA-256 `285e486f983de0ce295667edc16e9ce2b074c887a8eef2037e2961fa013b8965`. The default-branch PDF adds the version DOI to the title block.
 
 ## Version 0.1.0 archive
 
