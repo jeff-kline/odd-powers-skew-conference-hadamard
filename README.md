@@ -41,7 +41,9 @@ Run `make paper` with pdfLaTeX. Run `make verify` with Ruby 2.5 or later, a C++2
 
 Jeffery Kline directed the work and used AI in deriving, checking and writing it. The paper and code are available under GPL-3.0-only. [License](LICENSE)
 
-For citation use Jeffery Kline, *Odd powers of skew-symmetric quaternary conference matrices*, v0.1.1. [Citation metadata](CITATION.cff) · [Verification](VERIFICATION.md) · [Release record](ADMISSION.md) · [Correction policy](CORRECTIONS.md)
+## Citation
+
+Jeffery Kline, *Odd powers of skew-symmetric quaternary conference matrices*, v0.1.1, [doi:10.5281/zenodo.25020455](https://doi.org/10.5281/zenodo.25020455). [Citation metadata](CITATION.cff) · [Verification](VERIFICATION.md) · [Release record](ADMISSION.md) · [Correction policy](CORRECTIONS.md)
 
 ## Correction (2026-12-09)
 
