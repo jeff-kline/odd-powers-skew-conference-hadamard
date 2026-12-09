@@ -6,7 +6,6 @@ Jeffery Kline
 
 Independent expert peer review remains outstanding. [Release record](ADMISSION.md) · [Paper](paper/main.pdf) · [TeX source](paper/main.tex) · [Earlier real skew construction](https://doi.org/10.5281/zenodo.24750060)
 
-> **Correction (2026-12-09).** Version 0.1.0 presented skew Hadamard matrices of orders 1416 and 2360 among its nine results. Both had been constructed a week earlier, on 2026-11-25, by V. Russo and T. Vincent, by a different method. We are correcting the record: credit for those two orders belongs to them. The other seven orders, the theorem and the verification are unaffected. See [CORRECTIONS.md](CORRECTIONS.md).
 
 Let $U$ be a skew-symmetric quaternary conference matrix of order $m+1$. For every positive odd integer $e$, we use [an earlier quaternary power formula](https://doi.org/10.5281/zenodo.24517277) to construct a matrix of the same type and order $m^e+1$ containing $U$ as a principal submatrix. The real skew substitution of [Theorem 1](https://doi.org/10.5281/zenodo.24750060) then gives Hadamard matrices of skew type at orders $2(m^e+1)$ and $(m^e+1)(q+1)$ for every prime power $q\equiv3\pmod4$. Iterating with the same substitution gives a nested family of real skew Hadamard matrices. At $e=1$, seven explicit seeds give orders $8v$ for nine odd integers $v$ for which [Cati and Pasechnik’s Table 5](https://arxiv.org/pdf/2411.18897v2#page=19) lists $16v$. [Russo and Vincent](https://hadamards.com) constructed two of these orders, 1416 and 2360, earlier and by a different method.
 
@@ -30,7 +29,7 @@ The construction also recovers Wallis’s published order $3304=8 \times 413$, w
 
 Three additional seed widths serve as comparisons. Widths 61 and 131 recover orders 2440, 5240 and 7336 from the preceding release. The composite width 217 gives order 5208. The verifier checks these four matrices as well. [Earlier real skew construction](https://doi.org/10.5281/zenodo.24750060)
 
-The nine entries are comparisons with the printed table. Possible earlier constructions at 1416 and 5768 are examined in the priority review. **Correction (2026-12-09):** version 0.1.0 presented orders 1416 and 2360 among its results without knowing that Russo and Vincent had constructed both on 2026-11-25, a week earlier, by a different method. We are correcting the record: credit for those two orders belongs to them. See [CORRECTIONS.md](CORRECTIONS.md). [Cati and Pasechnik, Table 5](https://arxiv.org/pdf/2411.18897v2#page=19) · [Prior-work comparison](audit/PRIOR-ART.md)
+The nine entries are comparisons with the printed table. Possible earlier constructions at 1416 and 5768 are examined in the priority review. [Cati and Pasechnik, Table 5](https://arxiv.org/pdf/2411.18897v2#page=19) · [Prior-work comparison](audit/PRIOR-ART.md)
 
 ## Extending a prescribed matrix
 
@@ -43,3 +42,7 @@ Run `make paper` with pdfLaTeX. Run `make verify` with Ruby 2.5 or later, a C++2
 Jeffery Kline directed the work and used AI in deriving, checking and writing it. The paper and code are available under GPL-3.0-only. [License](LICENSE)
 
 For citation use Jeffery Kline, *Odd powers of skew-symmetric quaternary conference matrices*, v0.1.1. [Citation metadata](CITATION.cff) · [Verification](VERIFICATION.md) · [Release record](ADMISSION.md) · [Correction policy](CORRECTIONS.md)
+
+## Correction (2026-12-09)
+
+Version 0.1.0 (2 December 2026) presented skew Hadamard matrices of orders 1416 and 2360 among its nine results. [Russo and Vincent](https://github.com/vxvware/goethals-seidel-challenge/commit/af58868855a289bb3b42c219153326589a2a0214) had constructed both on 25 November 2026, a week earlier, by a different method. We are correcting the record: credit for these two orders belongs to them. Our constructions were found independently; the theorem, the other seven orders and the verification are unchanged. [Corrections and versions](CORRECTIONS.md)
