@@ -5,16 +5,18 @@
 \newcommand{\printdoi}[1]{\newline DOI:~\href{https://doi.org/#1}{\nolinkurl{#1}}}
 \input{glyphtounicode}
 \pdfgentounicode=1
+\newcommand{\Dbar}{\leavevmode\rlap{\kern-0.07em\raise0.62ex\hbox{\vrule height 0.085ex depth 0pt width 0.36em}}D}
 \newtheorem{theorem}{Theorem}
 \newtheorem{corollary}[theorem]{Corollary}
 \title{Odd powers of skew-symmetric quaternary conference matrices}
 \author{Jeffery Kline}
-\date{December 2, 2026\\[3pt]\small Version 0.1.0, \href{https://doi.org/10.5281/zenodo.24759475}{doi:10.5281/zenodo.24759475}}
+\date{December 9, 2026\\[3pt]\small Version 0.1.1}
 \begin{document}
 \maketitle
 \begin{abstract}
-Let $U$ be a skew-symmetric quaternary conference matrix of order $m+1$. For every positive odd integer $e$, we use an earlier quaternary power formula~\cite[Sec.~2]{nov} to construct a matrix of the same type and order $m^e+1$ containing $U$ as a principal submatrix. The real skew substitution of~\cite[Thm.~1]{kline} then gives Hadamard matrices of skew type at orders $2(m^e+1)$ and $(m^e+1)(q+1)$ for every prime power $q\equiv3\pmod4$. Iterating with the same substitution gives a nested family of real skew Hadamard matrices. At $e=1$, seven explicit seeds give orders $8v$ for nine odd integers $v$, beginning at $1416=8\cdot177$. Cati and Pasechnik's Table~5~\cite{cp} lists $16v$ in each case.
+Let $U$ be a skew-symmetric quaternary conference matrix of order $m+1$. For every positive odd integer $e$, we use an earlier quaternary power formula~\cite[Sec.~2]{nov} to construct a matrix of the same type and order $m^e+1$ containing $U$ as a principal submatrix. The real skew substitution of~\cite[Thm.~1]{kline} then gives Hadamard matrices of skew type at orders $2(m^e+1)$ and $(m^e+1)(q+1)$ for every prime power $q\equiv3\pmod4$. Iterating with the same substitution gives a nested family of real skew Hadamard matrices. At $e=1$, seven explicit seeds give orders $8v$ for nine odd integers $v$ for which Cati and Pasechnik's Table~5~\cite{cp} lists $16v$. Russo and Vincent~\cite{rv} constructed two of these orders, 1416 and 2360, earlier and by a different method.
 \end{abstract}
+
 
 \section{Introduction}
 Table~\ref{tab:orders} gives nine odd parts $v$ for which Cati and
@@ -24,6 +26,8 @@ $HH^T=NI$ and $H+H^T=2I$. At the smallest order, a cyclic difference
 family of width 59 gives a conference seed of order 118. Substituting
 blocks of order 12 gives $1416=8\cdot177$. The other eight rows use the
 same substitution~\cite{kline}. All nine use the seeds directly.
+Russo and Vincent~\cite{rv} constructed orders 1416 and 2360 earlier, with
+Wallis's bordered array; see Section~\ref{sec:priority}.
 
 A quaternary conference seed $U$ of order $m+1$ has zero diagonal,
 off-diagonal entries in $\{1,-1,i,-i\}$ and $UU^*=mI$, where $*$
@@ -69,16 +73,18 @@ Koukouvinos and Seberry used this completion at width 59~\cite{fks}.
 At $61,157,181$ the first
 two sign rows come from a quartic character, and the other two from
 published $D$-optimal data~\cite{d61,d157}. The order-217 quadruple is
-due to Djokovi\'c~\cite{d217} and is also recorded in SageMath~\cite{sage}.
+due to \Dbar{}okovi\'c~\cite{d217} and is also recorded in SageMath~\cite{sage}.
 
 \begin{table}[ht]\centering
 \caption{Orders $N=8v$ at exponent one of the tower. Table~5
 of Cati and Pasechnik lists exponent four for the nine rows above the rule.
-Wallis's order 3304 is shown separately.}\label{tab:orders}
+Wallis's order 3304 is shown separately. An asterisk marks an order that
+Russo and Vincent~\cite{rv} constructed earlier by a different method; our
+construction of it was found independently.}\label{tab:orders}
 \begin{tabular}{rrrr}
 \toprule Seed order & Inner field $q$ & Odd part $v$ & Real skew order $N$\\
 \midrule
-118&11&177&1416\\118&19&295&2360\\206&19&515&4120\\
+118&11&177&1416\rlap{$^*$}\\118&19&295&2360\rlap{$^*$}\\206&19&515&4120\\
 74&67&629&5032\\82&67&697&5576\\206&27&721&5768\\
 86&67&731&5848\\314&19&785&6280\\362&19&905&7240\\
 \midrule 118&27&413&3304\\\bottomrule
@@ -206,7 +212,7 @@ cannot detect when normalization changes the input phases.
 The verifier checks the
 principal copy, the powered seed and the full real Gram in this example.
 
-\section{Earlier work and priority}
+\section{Earlier work and priority}\label{sec:priority}
 Turyn~\cite{turyn} gave the cyclic tensor formula and its
 real power theorem. Ozeki~\cite[p.~273]{ozeki} squared complex
 character cores, iterated the square and asked about arbitrary powers.
@@ -224,6 +230,15 @@ with Makhlouf, with symmetric output for complex skew-symmetric input. Their jou
 \cite{et} was not openly accessible during this review. Priority for
 an explicit statement of these two consequences remains open.
 
+Russo and Vincent~\cite{rv} constructed skew Hadamard matrices of orders
+1416 and 2360 on November 25, 2026, one week before version 0.1.0 of this
+paper. They used Wallis's bordered array, in the form stated by Momihara
+and Xiang, with rows constant on multiplier orbits in $\mathbb Z_{353}$ and
+$\mathbb Z_{19}\times\mathbb Z_{31}$. The survey of \Dbar{}okovi\'c,
+Kotsireas, Kumar, \'O Cath\'ain and Seberry~\cite{dkkos} credits both
+orders to them. Version 0.1.0 did not cite their work. Our constructions
+of these two orders were found independently and by a different method.
+
 The nine comparisons are with the printed Table~5~\cite{cp}.
 Two orders merit particular care. At $q=353$, Pender's
 Proposition~6.3(iii) appears to supply order 708, which would give 1416
@@ -240,8 +255,9 @@ Seberry's Theorem~7~\cite{seberry78} gives a second possible route to
 $\mathrm{OD}(472;1,118,353)$ and $\mathrm{OD}(824;1,103,720)$,
 respectively. We found no construction of either input.
 Wallis explicitly constructed 3304 in 1970~\cite[p.~304]{wallis};
-we include it as a check. Historical priority for the nine individual
-orders remains open.
+we include it as a check. Russo and Vincent's constructions precede ours
+at 1416 and 2360. The survey~\cite{dkkos} credits the other seven orders
+to this work; historical priority for those seven remains open.
 
 \section*{Role of AI}
 AI assisted the derivations, the computer verification, the literature
@@ -252,6 +268,9 @@ proofs. The release repository records the sources, the reviews and their
 dispositions.
 
 \small
+\section*{Correction (December 9, 2026)}
+Version 0.1.0 of this paper (December 2, 2026) presented orders 1416 and 2360 among its nine results. Russo and Vincent~\cite{rv} had constructed both on November 25, 2026. We are correcting the record: credit for these two orders belongs to them. Our constructions were found independently; the theorem, the other seven orders and the verification are unchanged.
+
 \begin{thebibliography}{99}
 \setlength{\itemsep}{1pt}
 \bibitem{turyn} R. J. Turyn, \href{https://doi.org/10.4153/CJM-1971-056-0}{On C-matrices of arbitrary powers}, Canadian Journal of Mathematics 23, no.~3 (1971), 531--535.
@@ -273,18 +292,21 @@ dispositions.
 \bibitem{seberry78} J. Seberry, \href{https://documents.uow.edu.au/~jennie/WEBPDF/066_1978.pdf}{On skew Hadamard matrices}, Ars Combinatoria 6 (1978), 255--275, Theorem~7.
 \bibitem{wallis} J. Wallis, \href{https://doi.org/10.1017/S1446788700006674}{\((v,k,\lambda)\) configurations and Hadamard matrices}, Journal of the Australian Mathematical Society 11, no.~3 (1970), 297--309.
 \printdoi{10.1017/S1446788700006674}
-\bibitem{gs} D. \v Z. Djokovi\'c and I. S. Kotsireas, \href{https://doi.org/10.1007/s11786-018-0381-1}{Goethals--Seidel difference families with symmetric or skew base blocks}, Mathematics in Computer Science 12, no.~4 (2018), 373--388, Sections~7.4--7.6.
+\bibitem{gs} D. \v Z. \Dbar{}okovi\'c and I. S. Kotsireas, \href{https://doi.org/10.1007/s11786-018-0381-1}{Goethals--Seidel difference families with symmetric or skew base blocks}, Mathematics in Computer Science 12, no.~4 (2018), 373--388, Sections~7.4--7.6.
 \printdoi{10.1007/s11786-018-0381-1}
-\bibitem{d59} D. \v Z. Djokovi\'c and I. S. Kotsireas, \href{https://doi.org/10.1007/978-3-319-17729-8_6}{D-optimal matrices of orders 118, 138, 150, 154 and 174}, in \emph{Algebraic Design Theory and Hadamard Matrices}, C. J. Colbourn (ed.), Springer Proceedings in Mathematics \& Statistics, vol.~133, Springer (2015), 71--82.
+\bibitem{d59} D. \v Z. \Dbar{}okovi\'c and I. S. Kotsireas, \href{https://doi.org/10.1007/978-3-319-17729-8_6}{D-optimal matrices of orders 118, 138, 150, 154 and 174}, in \emph{Algebraic Design Theory and Hadamard Matrices}, C. J. Colbourn (ed.), Springer Proceedings in Mathematics \& Statistics, vol.~133, Springer (2015), 71--82.
 \printdoi{10.1007/978-3-319-17729-8_6}
-\bibitem{d103} D. \v Z. Djokovi\'c and I. S. Kotsireas, \href{https://doi.org/10.1002/jcd.21302}{New Results on D-Optimal Matrices}, Journal of Combinatorial Designs 20, no.~6 (2012), 278--289.
+\bibitem{d103} D. \v Z. \Dbar{}okovi\'c and I. S. Kotsireas, \href{https://doi.org/10.1002/jcd.21302}{New Results on D-Optimal Matrices}, Journal of Combinatorial Designs 20, no.~6 (2012), 278--289.
 \printdoi{10.1002/jcd.21302}
 \bibitem{fks} R. J. Fletcher, C. Koukouvinos and J. Seberry, \href{https://doi.org/10.1016/j.disc.2004.05.009}{New skew-Hadamard matrices of order $4\cdot59$ and new $D$-optimal designs of order $2\cdot59$}, Discrete Mathematics 286, no.~3 (2004), 251--253.
 \printdoi{10.1016/j.disc.2004.05.009}
 \bibitem{d61} C. Koukouvinos, J. Seberry, A. L. Whiteman and M.-Y. Xia, \href{https://doi.org/10.1016/S0378-3758(96)00171-1}{Optimal designs, supplementary difference sets and multipliers}, Journal of Statistical Planning and Inference 62, no.~1 (1997), 81--90, Sections~3.4 and~3.6.
 \printdoi{10.1016/S0378-3758(96)00171-1}
 \bibitem{d157} M. Gysin and J. Seberry, \href{https://combinatorialpress.com/jcmcc-articles/volume-027/an-experimental-search-and-new-combinatorial-designs-via-a-generalisation-of-cyclotomy/}{An experimental search and new combinatorial designs via a generalisation of cyclotomy}, Journal of Combinatorial Mathematics and Combinatorial Computing 27 (1998), 143--160, Example~10.
-\bibitem{d217} D. \v Z. Djokovi\'c, Ten new orders for Hadamard matrices of skew type, Univ. Beograd. Publ. Elektrotehn. Fak. Ser. Mat. 3 (1992), 47--59.
+\bibitem{d217} D. \v Z. \Dbar{}okovi\'c, Ten new orders for Hadamard matrices of skew type, Univ. Beograd. Publ. Elektrotehn. Fak. Ser. Mat. 3 (1992), 47--59.
+\bibitem{rv} V. Russo and T. Vincent, \href{https://hadamards.com}{Hunting Hadamards}, \url{https://hadamards.com} (2026); skew Hadamard matrices of orders 1416 and 2360 in \href{https://github.com/vxvware/goethals-seidel-challenge/commit/af58868855a289bb3b42c219153326589a2a0214}{\nolinkurl{github.com/vxvware/goethals-seidel-challenge}, commit af58868} (November 25, 2026).
+\bibitem{dkkos} D. \v Z. \Dbar{}okovi\'c, I. S. Kotsireas, K. Kumar, P. \'O Cath\'ain and J. Seberry, \href{https://doi.org/10.48550/arXiv.2612.12658}{Skew and symmetric Hadamard matrices}, arXiv:2612.12658 [math.CO] (2026), reference~[71] and Table~1.
+\printdoi{10.48550/arXiv.2612.12658}
 \bibitem{sage} SageMath, \href{https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/designs/difference_family.html}{Difference families}, SageMath Reference Manual, Combinatorics, entry on skew supplementary difference sets (accessed December 2, 2026).
 \end{thebibliography}
 \end{document}

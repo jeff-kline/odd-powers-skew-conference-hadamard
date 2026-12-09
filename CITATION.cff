@@ -2,9 +2,7 @@ cff-version: 1.2.0
 message: "Please cite the paper and identify the version used."
 title: "Odd powers of skew-symmetric quaternary conference matrices"
 type: software
-version: "0.1.0"
-date-released: 2026-12-02
-doi: "10.5281/zenodo.24759475"
+version: "0.1.1"
 identifiers:
   - type: doi
     value: "10.5281/zenodo.24759474"

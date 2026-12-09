@@ -10,6 +10,10 @@ The order-10 control seed and the Paley block routine come from the v0.2.0 real 
 
 For an individual odd power, run `ruby evidence/odd-power.rb 3 evidence/seed-10.txt powered.txt`. The output is the full conference matrix, so storage grows quadratically in the powered order. The much larger order 19,219,368 in the paper follows from the theorem.
 
+## Version 0.1.1 candidate
+
+Version 0.1.1 changes the paper's credit for orders 1416 and 2360 and no matrix. On 2026-12-09 `make verify` passed and `make verify-full` printed "All fifteen full real Gram checks MATCH" against [the recorded transcript](evidence/density-full.log). `make paper` builds the reading copy deterministically with SHA-256 `285e486f983de0ce295667edc16e9ce2b074c887a8eef2037e2961fa013b8965`.
+
 ## Version 0.1.0 archive
 
 The annotated tag fixes commit `bcd968ed8bcba35d2e8db4fc4ae229a18b3539ab`. Two downloads of the GitHub tag ZIP and the Zenodo deposit were byte-identical. The archive contains all 22 manifest entries. [GitHub release](https://github.com/jeff-kline/odd-powers-skew-conference-hadamard/releases/tag/v0.1.0) · [Zenodo record](https://doi.org/10.5281/zenodo.24759475)

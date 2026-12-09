@@ -1,6 +1,18 @@
 # Release record
 
-Current verdict: ADMITTED
+Current verdict: ADMITTED for version 0.1.0. Version 0.1.1 is a release candidate and is not yet admitted.
+
+## Version 0.1.1 candidate (2026-12-09)
+
+Version 0.1.1 corrects the credit for orders 1416 and 2360, which Russo and Vincent constructed on 2026-11-25, a week before version 0.1.0. The author approved the changed prose on 2026-12-09. No theorem, proof, construction or matrix changed.
+
+| Gate | Status | Evidence |
+|---|---|---|
+| P1, historical credit | PASS for the corrected statement | Russo and Vincent's commit af58868 and the survey arXiv:2612.12658 (reference [71]) credit 1416 and 2360 to them. Rescan 2026-12-09: no commit in `vxvware/goethals-seidel-challenge` and no path in `vatskishan03/Hadamard` names 4120, 5032, 5576, 5768, 5848, 6280 or 7240 (controls: 1416 and 14384 found); the survey credits these seven to this work. |
+| A1, claims and evidence | PASS, pending the candidate audit | Abstract, introduction, Table 1, Section 4, the end-of-paper correction, README and CORRECTIONS.md give the same credit. |
+| R1, reproduction | PASS, pending tag and archive | `make verify` and `make verify-full` match the recorded transcripts; the PDF hash is in [VERIFICATION.md](VERIFICATION.md). |
+
+## Version 0.1.0
 
 Version 0.1.0 was published and admitted on December 2, 2026 (UTC) under Kline’s [research standard](https://jeff-kline.github.io/posts/research-program/index.html). [GitHub release](https://github.com/jeff-kline/odd-powers-skew-conference-hadamard/releases/tag/v0.1.0) · [Version DOI](https://doi.org/10.5281/zenodo.24759475)
 

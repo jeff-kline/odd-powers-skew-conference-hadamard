@@ -1,5 +1,5 @@
 .PHONY: paper verify verify-full
-export SOURCE_DATE_EPOCH = 1796179200
+export SOURCE_DATE_EPOCH = 1796784000
 export FORCE_SOURCE_DATE = 1
 export TZ = UTC
 
